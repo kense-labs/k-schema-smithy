@@ -1,0 +1,8 @@
+{
+  "scope": "AWS Smithy IDL 形状解析器 (namespace + structure + @required 成员)，校验命名空间声明与目标形状引用解析。",
+  "domain": "覆盖命名空间声明、@required 特性、合法/未解析成员目标类型与花括号闭合共 32 组样本。",
+  "mutant": [
+    "if next.ns.len == 0 {",
+    "if next.ns.len < 0 {"
+  ]
+}
