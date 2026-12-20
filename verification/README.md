@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `2ca79f8bed8a6bf9c02ccd1afc4c4f750343521d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `6be41a1c12f29b05e332f5706436ce95537c8780`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为AWS Smithy IDL 形状解析器 (namespace + structure + @required 成员)，校验命名空间声明与目标形状引用解析。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 4 个，为假的有 20 个。
 - 输入边界为覆盖命名空间声明、@required 特性、合法/未解析成员目标类型与花括号闭合共 32 组样本。

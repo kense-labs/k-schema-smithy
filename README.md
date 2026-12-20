@@ -1,6 +1,6 @@
 # k-schema-smithy
 
-K0387 · 服务模型读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0387 · 服务模型读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 AWS Smithy IDL 形状解析器 (namespace + structure + @required 成员)，校验命名空间声明与目标形状引用解析。
 
@@ -11,7 +11,7 @@ AWS Smithy IDL 形状解析器 (namespace + structure + @required 成员)，校�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import schema_smithy;`：
 
 ```sh
-k add kense-labs/k-schema-smithy --version "^0.1.0"
+k add kense-labs/k-schema-smithy --version "^0.1.1"
 k lock
 k audit
 ```
