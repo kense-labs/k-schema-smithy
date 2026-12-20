@@ -1,4 +1,4 @@
-namespace core;
+namespace schema_smithy_core;
 
 import std;
 

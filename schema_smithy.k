@@ -1,7 +1,7 @@
 namespace schema_smithy;
 
 import std;
-import .internal.core;
+import .internal.schema_smithy_core;
 
 struct ShapeMember {
     name:     u8[..23] = "",
@@ -56,7 +56,7 @@ fn read_shape(idl: const u8[:], out: SmithyModel&) -> i64 {
             if mn.len == 0 || mn.len > 23 || tg.len == 0 || tg.len > 23 || next.member_count >= 16 {
                 return 2;
             }
-            if !core::is_smithy_primitive(tg) && tg != next.shape_name[..] {
+            if !schema_smithy_core::is_smithy_primitive(tg) && tg != next.shape_name[..] {
                 return 3;
             }
             next.members[next.member_count] = ShapeMember { name: mn, target: tg, required: next_req };
