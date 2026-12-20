@@ -1,6 +1,6 @@
 package {
     name = "schema_smithy"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0387 K 服务模型读取 (数据格式与安全 / 契约与生成)"
