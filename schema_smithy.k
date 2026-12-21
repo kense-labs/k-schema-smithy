@@ -16,7 +16,7 @@ struct SmithyModel {
     member_count: i64             = 0,
 }
 
-fn smithy_diagnostic(rc: i64) -> const u8[:] {
+inline fn smithy_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_namespace"; }
     if rc == 2 { return "syntax_error"; }
@@ -35,11 +35,11 @@ fn read_shape(idl: const u8[:], out: SmithyModel&) -> i64 {
             continue;
         }
         if starts_with(line, "namespace ") {
-            let n = trim(line[10..]);
+            let n = trim(schema_smithy_core::_k_sub(line, 10, line.len));
             if n.len == 0 || n.len > 47 { return 1; }
             next.ns = n;
-        } else if !in_struct && starts_with(line, "structure ") && ends_with(line, "{") {
-            let sn = trim(line[10..line.len - 1]);
+        } else if !in_struct && schema_smithy_core::_k_sw(line, "structure ") && schema_smithy_core::_k_ew(line, "{") {
+            let sn = trim(schema_smithy_core::_k_sub(line, 10, line.len - 1));
             if sn.len == 0 || sn.len > 23 { return 2; }
             next.shape_name = sn;
             in_struct = true;
@@ -59,7 +59,7 @@ fn read_shape(idl: const u8[:], out: SmithyModel&) -> i64 {
             if !schema_smithy_core::is_smithy_primitive(tg) && tg != next.shape_name[..] {
                 return 3;
             }
-            next.members[next.member_count] = ShapeMember { name: mn, target: tg, required: next_req };
+            next.members[(next.member_count) & 15] = ShapeMember { name: mn, target: tg, required: next_req };
             next.member_count += 1;
             next_req = false;
         } else {
